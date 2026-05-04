@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Ürün Ekle | Giresun TechStore</title>
+    <!-- Sitenin geri kalanıyla uyumlu olması için Bootstrap eklendi -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-card { border-radius: 15px; border: none; }
+        .card-header { border-top-left-radius: 15px !important; border-top-right-radius: 15px !important; }
+    </style>
+</head>
+<body>
+
+<!-- Üst Menü (Navbar) -->
+<nav class="navbar navbar-dark bg-dark mb-5 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🚀 Giresun TechStore AI</a>
+        <a href="/" class="btn btn-outline-light btn-sm">Ana Sayfaya Dön</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            
+            <!-- Form Kartı -->
+            <div class="card shadow-lg form-card">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0 fw-bold">📦 Yeni Ürün Ekle</h4>
+                </div>
+                
+                <div class="card-body p-4 bg-white">
+                    <form action="/urun-ekle" method="POST">
+                        
+                        <!-- Ürün Adı -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Ürün Adı:</label>
+                            <input type="text" name="name" class="form-control form-control-lg" required placeholder="Örn: Xiaomi Redmi Note 12">
+                        </div>
+
+                        <!-- Fiyat (TL Simgeli Input Group) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Fiyat:</label>
+                            <div class="input-group input-group-lg">
+                                <input type="number" name="price" class="form-control" required placeholder="Örn: 15000">
+                                <span class="input-group-text bg-light fw-bold">₺</span>
+                            </div>
+                        </div>
+
+                        <!-- Kategori (İkonlu Seçenekler) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Kategori:</label>
+                            <select name="category" class="form-select form-select-lg">
+                                <option value="Telefon">📱 Telefon</option>
+                                <option value="Bilgisayar">💻 Bilgisayar</option>
+                                <option value="Aksesuar">🎧 Aksesuar</option>
+                                <option value="Kamera">📸 Kamera</option>
+                            </select>
+                        </div>
+
+                        <!-- Resim URL -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark">Resim Dosyası Adı:</label>
+                            <input type="text" name="image_url" class="form-control form-control-lg" placeholder="Örn: xiaomi.jpg">
+                            <div class="form-text text-muted mt-2">
+                                💡 İpucu: Fotoğrafınız projenin içindeki <code>public/images</code> klasöründe yer almalıdır.
+                            </div>
+                        </div>
+
+                        <!-- Kaydet Butonu -->
+                        <button type="submit" class="btn btn-success w-100 py-3 fw-bold fs-5 shadow-sm">
+                            ➕ Ürünü Veritabanına Kaydet
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

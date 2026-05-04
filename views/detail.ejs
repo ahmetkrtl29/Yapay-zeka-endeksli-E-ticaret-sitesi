@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title><%= product.name %> | TechStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .product-img { max-height: 450px; object-fit: contain; }
+        .breadcrumb { font-size: 0.9rem; }
+        .price-tag { color: #f27a1a; font-size: 2.5rem; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🚀 TechStore AI</a>
+    </div>
+</nav>
+
+<div class="container bg-white p-5 shadow-sm rounded">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Ana Sayfa</a></li>
+            <li class="breadcrumb-item active"><%= product.category %></li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-6 text-center border-end">
+            <!-- Resim yoksa default.jpg göstersin -->
+            <img src="/images/<%= product.image_url || 'default.jpg' %>" class="img-fluid product-img mb-3" alt="<%= product.name %>">
+        </div>
+
+        <div class="col-md-6 ps-md-5">
+            <h1 class="fw-bold"><%= product.name %></h1>
+            <div class="mb-3">
+                <!-- Puan ve favori sayısı boş dönerse varsayılan değerler atandı -->
+                <span class="badge bg-warning text-dark">⭐ <%= product.rating || '4.5' %></span>
+                <span class="ms-2 text-muted">(<%= product.favorite_count || 0 %> Favori)</span>
+            </div>
+            <hr>
+            <div class="price-tag mb-4"><%= product.price %> TL</div>
+            
+            <!-- Açıklama boşsa standart bir metin çıkar -->
+            <p class="text-muted mb-4"><%= product.description || 'Bu ürün için henüz detaylı bir açıklama girilmemiştir. Kutu içeriği ve garanti koşulları standarttır.' %></p>
+            
+            <!-- Stok durumu boşsa "Stokta Var" yazar -->
+            <div class="alert alert-success d-inline-block">
+                ✅ <%= product.stock_status || 'Stokta Var' %>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <a href="/sepete-ekle/<%= product.id %>" class="btn btn-primary btn-lg py-3 fw-bold">Sepete Ekle</a>
+                <button class="btn btn-outline-danger btn-lg py-2">❤️ Favorilerime Ekle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

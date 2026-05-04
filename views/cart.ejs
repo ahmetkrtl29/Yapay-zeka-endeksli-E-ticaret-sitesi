@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sepetim | Giresun TechStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .cart-img { width: 60px; height: 60px; object-fit: contain; }
+        .table-hover tbody tr:hover { background-color: #f8f9fa; }
+    </style>
+</head>
+<body class="bg-light p-5">
+    <nav class="navbar navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🚀 Giresun TechStore AI</a>
+        </div>
+    </nav>
+
+    <div class="container bg-white p-5 shadow-sm rounded" style="margin-top: 50px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark">🛒 Alışveriş Sepetiniz</h2>
+            <a href="/" class="btn btn-outline-primary fw-bold">Alışverişe Devam Et</a>
+        </div>
+        <hr>
+        
+        <% if(sepet && sepet.length > 0) { %>
+            <div class="table-responsive">
+                <table class="table align-middle table-hover border-bottom">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ürün Görseli</th>
+                            <th>Ürün Detayı</th>
+                            <th class="text-end">Fiyat</th>
+                            <th class="text-center">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- forEach döngüsüne 'index' parametresini ekledik ki sileceğimiz sırayı bilelim -->
+                        <% sepet.forEach((item, index) => { %>
+                            <tr>
+                                <td>
+                                    <img src="/images/<%= item.image_url || 'default.jpg' %>" alt="<%= item.name %>" class="cart-img bg-white border rounded p-1">
+                                </td>
+                                <td>
+                                    <strong class="fs-5"><%= item.name %></strong><br>
+                                    <span class="badge bg-secondary"><%= item.category %></span>
+                                </td>
+                                <td class="text-end fw-bold text-success fs-5"><%= item.price %> TL</td>
+                                <td class="text-center">
+                                    <!-- app.js'deki silme rotasına ürünün index numarasını gönderiyoruz -->
+                                    <a href="/sepetten-sil/<%= index %>" class="btn btn-sm btn-danger fw-bold shadow-sm">🗑️ Sil</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 bg-light p-4 rounded border">
+                <div>
+                    <span class="text-muted">Toplam Ürün:</span> <strong><%= sepet.length %> Adet</strong>
+                </div>
+                <div class="text-end">
+                    <h4 class="mb-2">Genel Toplam: <span class="text-success fw-bold"><%= toplam %> TL</span></h4>
+                    <button class="btn btn-success btn-lg mt-2 fw-bold px-5 shadow">💳 Ödemeyi Tamamla</button>
+                </div>
+            </div>
+            
+        <% } else { %>
+            <div class="text-center py-5">
+                <div class="display-1 text-muted mb-4">🛒</div>
+                <h3 class="fw-bold text-dark">Sepetiniz şu an boş.</h3>
+                <p class="text-muted mb-4">Sepetinizde ürün bulunmamaktadır. Hemen alışverişe başlayın!</p>
+                <a href="/" class="btn btn-primary btn-lg fw-bold px-5 shadow">Ürünlere Göz At</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

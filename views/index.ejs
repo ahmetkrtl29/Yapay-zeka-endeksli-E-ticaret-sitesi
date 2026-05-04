@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giresun TechStore AI | Anasayfa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        .product-card { 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            border: none; 
+            border-radius: 12px; 
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+        
+        .img-container {
+            height: 180px; 
+            width: 100%;   
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding: 15px; 
+        }
+
+        .img-container a {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain; 
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .price-text { color: #ff6000; font-weight: bold; font-size: 1.3rem; }
+        
+        .card-title { font-size: 1rem; height: 2.5rem; overflow: hidden; font-weight: bold; }
+        .card-title a { text-decoration: none; color: #333; transition: color 0.2s; }
+        .card-title a:hover { color: #0d6efd; }
+
+        /* --- YENİ: YÜZEYDE (FLOATING) CHAT WIDGET STİLLERİ --- */
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            font-size: 30px;
+            border: none;
+            cursor: pointer;
+            z-index: 1050;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+            transition: transform 0.3s, background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-widget-btn:hover {
+            transform: scale(1.1);
+            background-color: #0b5ed7;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 1050;
+            display: none; /* İlk başta gizli */
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .chat-body {
+            flex: 1;
+            background-color: #f8f9fa;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .chat-message {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-4 shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🚀 Giresun TechStore AI</a>
+        <a href="/sepet" class="btn btn-outline-light">🛒 Sepetim</a>
+    </div>
+</nav>
+
+<div class="container pb-5"> <!-- Chat widget yazıları kapatmasın diye alt boşluk (pb-5) eklendi -->
+    <div class="row">
+        <% products.forEach(p => { %>
+            <div class="col-md-4 col-sm-6 mb-4">
+                <div class="card product-card shadow-sm h-100">
+                    
+                    <div class="img-container position-relative">
+                        <a href="/urun/<%= p.id %>">
+                            <img src="/images/<%= p.image_url || 'default.jpg' %>" class="img-fluid product-img" alt="<%= p.name %>">
+                        </a>
+                        <span class="position-absolute top-0 end-0 m-2 badge rounded-pill bg-danger shadow-sm">
+                            ❤️ <%= p.favorite_count || 0 %>
+                        </span>
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-muted"><%= p.category %></small>
+                            <small class="text-warning fw-bold">⭐ <%= p.rating || '4.5' %></small>
+                        </div>
+                        <h5 class="card-title">
+                            <a href="/urun/<%= p.id %>"><%= p.name %></a>
+                        </h5>
+                        <p class="price-text mt-auto mb-3"><%= p.price %> TL</p>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="/sepete-ekle/<%= p.id %>" class="btn btn-primary btn-sm fw-bold">Sepete Ekle</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+
+<!-- YENİ: SAĞ ALT YUVARLAK BUTON -->
+<button class="chat-widget-btn" onclick="toggleChat()">
+    💬
+</button>
+
+<!-- YENİ: AÇILIR KAPANIR SOHBET PENCERESİ -->
+<div id="chatWindow" class="chat-window">
+    <!-- Chat Başlığı -->
+    <div class="bg-primary text-white p-3 d-flex justify-content-between align-items-center">
+        <span class="fw-bold">🤖 Akıllı Asistan</span>
+        <button type="button" class="btn-close btn-close-white" aria-label="Close" onclick="toggleChat()"></button>
+    </div>
+    
+    <!-- Chat Sohbet Alanı -->
+    <div id="chatBody" class="chat-body">
+        <div class="text-center mb-3">
+            <small class="text-muted">Merhaba! Size nasıl yardımcı olabilirim? Örneğin: "50.000 TL altı telefon bul"</small>
+        </div>
+        <!-- Mesajlar buraya JavaScript ile eklenecek -->
+    </div>
+    
+    <!-- Chat Alt Input Alanı -->
+    <div class="p-2 border-top bg-white">
+        <div class="input-group">
+            <input type="text" id="userMsg" class="form-control" placeholder="Bir şeyler yazın...">
+            <button class="btn btn-primary" onclick="soruSor()">Gönder</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sohbet penceresini aç/kapat
+    function toggleChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        if (chatWindow.style.display === 'none' || chatWindow.style.display === '') {
+            chatWindow.style.display = 'flex';
+            document.getElementById('userMsg').focus(); // Açılınca direkt klavyeyi aktif et
+        } else {
+            chatWindow.style.display = 'none';
+        }
+    }
+
+    // Enter tuşu desteği
+    document.getElementById("userMsg").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            soruSor();
+        }
+    });
+
+    async function soruSor() {
+        const msgInput = document.getElementById('userMsg');
+        const msg = msgInput.value.trim();
+        if (!msg) return;
+
+        const chatBody = document.getElementById('chatBody');
+
+        // 1. Kullanıcının mesajını sağa ekle
+        chatBody.innerHTML += `
+            <div class="d-flex justify-content-end mb-3">
+                <div class="bg-primary text-white rounded p-2 chat-message" style="max-width: 80%;">
+                    ${msg}
+                </div>
+            </div>`;
+        
+        msgInput.value = ""; // Kutuyu temizle
+        chatBody.scrollTop = chatBody.scrollHeight; // Ekranı en alta kaydır
+
+        // 2. Asistanın "Düşünüyor..." mesajını sola ekle (Geçici)
+        const thinkingId = 'thinking-' + Date.now();
+        chatBody.innerHTML += `
+            <div id="${thinkingId}" class="d-flex justify-content-start mb-3">
+                <div class="bg-light border text-dark rounded p-2 chat-message text-muted fst-italic" style="max-width: 80%;">
+                    Düşünüyorum...
+                </div>
+            </div>`;
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        try {
+            // 3. Arka plandan (Node.js) cevabı al
+            const response = await fetch('/ai-chat?msg=' + encodeURIComponent(msg));
+            const data = await response.json();
+
+            // 4. "Düşünüyor..." mesajını sil ve gerçek cevabı yaz
+            document.getElementById(thinkingId).outerHTML = `
+                <div class="d-flex justify-content-start mb-3">
+                    <div class="bg-white border shadow-sm text-dark rounded p-2 chat-message" style="max-width: 85%;">
+                        ${data.reply}
+                    </div>
+                </div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+        } catch (error) {
+            console.error("AI Hatası:", error);
+            document.getElementById(thinkingId).outerHTML = `
+                <div class="d-flex justify-content-start mb-3">
+                    <div class="bg-danger text-white rounded p-2 chat-message" style="max-width: 80%;">
+                        Bağlantı hatası oluştu. Lütfen tekrar deneyin.
+                    </div>
+                </div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
